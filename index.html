@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f1e9" />
+    <title>海晏堂 · 图像交互</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/haiyantang.css" />
+    <script src="/haiyantang.js" defer></script>
+  </head>
+  <body class="haiyantang-page">
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="/" aria-label="海晏堂首页">
+          <span class="wordmark-seal" aria-hidden="true">海</span>
+          <span>海晏堂</span>
+        </a>
+        <p>圆明园 · 西洋楼</p>
+      </header>
+
+      <main class="exhibition">
+        <section class="visual-column" aria-label="海晏堂历史图像">
+          <div class="image-stage haiyantang-stage" id="image-stage">
+            <figure class="slide is-active" id="haiyantang-slide" data-slide="0" aria-hidden="false">
+              <img
+                src="/images/haiyantang-engraving.webp"
+                alt="海晏堂西面铜版画，可见宫殿、两侧台阶、储水池与十二生肖兽首"
+                width="1024"
+                height="598"
+                draggable="false"
+                fetchpriority="high"
+              />
+
+              <svg class="water-flow" id="water-flow" viewBox="0 0 1024 598" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <filter id="engraving-water" x="150" y="240" width="700" height="180" filterUnits="userSpaceOnUse">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.018 0.12" numOctaves="1" seed="7" result="noise" />
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.25" xChannelSelector="R" yChannelSelector="G" />
+                  </filter>
+                  <path id="stream-left-outer" d="M430 263 C426 275 410 285 391 294 C363 307 335 325 305 338 C275 351 244 360 218 373 C198 383 187 390 177 389" />
+                  <path id="stream-left-inner" d="M489 279 C468 285 448 294 428 300 C398 310 374 322 347 333 C316 347 284 356 255 365 C231 374 214 389 205 395" />
+                  <path id="stream-right-inner" d="M531 279 C551 287 568 296 586 304 C611 315 634 326 656 336 C684 348 711 358 735 368 C760 379 783 386 800 391" />
+                  <path id="stream-right-outer" d="M585 267 C592 279 610 287 628 295 C653 307 679 318 702 331 C729 346 754 356 777 369 C794 379 806 384 814 386" />
+                </defs>
+
+                <g class="water-lines" filter="url(#engraving-water)">
+                  <use href="#stream-left-outer" class="water-stream-base" />
+                  <use href="#stream-left-inner" class="water-stream-base" />
+                  <use href="#stream-right-inner" class="water-stream-base" />
+                  <use href="#stream-right-outer" class="water-stream-base" />
+                  <use href="#stream-left-outer" class="water-stream-main" />
+                  <use href="#stream-left-inner" class="water-stream-main" />
+                  <use href="#stream-right-inner" class="water-stream-main" />
+                  <use href="#stream-right-outer" class="water-stream-main" />
+                </g>
+
+                <g class="water-highlights">
+                  <use href="#stream-left-outer" class="water-stream-highlight" />
+                  <use href="#stream-left-inner" class="water-stream-highlight" />
+                  <use href="#stream-right-inner" class="water-stream-highlight" />
+                  <use href="#stream-right-outer" class="water-stream-highlight" />
+                </g>
+
+                <g class="water-sources">
+                  <circle cx="430" cy="263" r="3" /><circle cx="489" cy="279" r="3" />
+                  <circle cx="531" cy="279" r="3" /><circle cx="585" cy="267" r="3" />
+                </g>
+
+                <g class="water-drops">
+                  <circle r="1.9"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#stream-left-outer" /></animateMotion></circle>
+                  <circle r="1.7"><animateMotion dur="2.5s" begin="-0.8s" repeatCount="indefinite"><mpath href="#stream-left-inner" /></animateMotion></circle>
+                  <circle r="1.7"><animateMotion dur="2.5s" begin="-1.5s" repeatCount="indefinite"><mpath href="#stream-right-inner" /></animateMotion></circle>
+                  <circle r="1.9"><animateMotion dur="2.8s" begin="-0.5s" repeatCount="indefinite"><mpath href="#stream-right-outer" /></animateMotion></circle>
+                </g>
+              </svg>
+
+              <span class="drop-zone" data-side="left" style="left: 33%; top: 60%" aria-hidden="true"></span>
+              <span class="drop-zone" data-side="right" style="left: 65.8%; top: 60%" aria-hidden="true"></span>
+
+              <button class="hotspot" style="--x: 64.1%; --y: 30.9%; --marker: #a35448" data-note="roof" aria-label="了解海晏堂的庑殿顶">
+                <span aria-hidden="true"></span>
+              </button>
+            </figure>
+
+            <figure class="slide" data-slide="1" aria-hidden="true">
+              <img
+                src="/images/haiyantang-1873.webp"
+                alt="1873年，德国人奥尔莫拍摄的海晏堂正面"
+                width="580"
+                height="442"
+                draggable="false"
+                loading="eager"
+              />
+            </figure>
+
+            <figure class="slide" data-slide="2" aria-hidden="true">
+              <img
+                src="/images/channels-today.webp"
+                alt="今天北大校园内的引水槽"
+                width="925"
+                height="693"
+                draggable="false"
+                loading="eager"
+              />
+            </figure>
+
+            <aside class="annotation-card" id="annotation-card" role="dialog" aria-label="庑殿顶" tabindex="-1" hidden>
+              <button class="card-close" type="button" aria-label="关闭说明卡片">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
+              </button>
+              <img id="annotation-image" src="/images/haiyantang-roof.webp" alt="标注正脊与垂脊的庑殿顶示意图" width="554" height="338" draggable="false" />
+              <p id="annotation-text">海晏堂的宫殿屋顶采用了中国传统建筑中最高规格的庑殿顶。故宫太和殿等建筑也是庑殿顶的形式。</p>
+            </aside>
+          </div>
+
+          <div class="transport">
+            <div class="slide-position" aria-hidden="true">
+              <span id="current-number">01</span>
+              <span class="position-rule"></span>
+              <span>03</span>
+            </div>
+
+            <button class="crank-button" id="crank-button" type="button" aria-label="长按转动手柄，每约2.5秒切换一张图片，松开停止">
+              <span class="crank-progress" aria-hidden="true">
+                <span class="crank-wheel" id="crank-wheel">
+                  <span class="crank-arm"></span>
+                  <span class="crank-knob"></span>
+                  <span class="crank-center"></span>
+                </span>
+              </span>
+              <span class="crank-copy">
+                <strong>长按转动手柄</strong>
+                <span>松开即停 · 约 2.5 秒切换</span>
+              </span>
+            </button>
+
+            <div class="slide-marks" aria-hidden="true">
+              <span class="is-active"></span><span></span><span></span>
+            </div>
+          </div>
+          <p class="sr-only" id="slide-status" aria-live="polite">第 1 张，共 3 张</p>
+        </section>
+
+        <section class="story-column" aria-label="图片介绍">
+          <div class="story-stack">
+            <article class="story is-active" data-story="0" aria-hidden="false">
+              <p class="story-index">图 01</p>
+              <h1>海晏堂西面铜版画</h1>
+              <p class="story-body">海晏堂是圆明园西洋楼中最精细奢华的宫殿建筑，宫殿前的储水池“锡海”周围就是著名的十二生肖兽首。请你将下面的两个引水槽放入图中对应的位置，观察水流的流动路线吧！</p>
+
+              <div class="channel-picker" aria-label="可拖动的两件引水槽">
+                <div class="channel-slot">
+                  <button class="channel-piece" type="button" data-side="left" aria-label="拖动左侧引水槽到图中左侧黄圈，按回车可自动放置">
+                    <img src="/images/channel-left.webp" alt="左侧引水槽" width="720" height="159" draggable="false" />
+                    <span class="piece-label">左侧黄圈</span>
+                  </button>
+                </div>
+                <div class="channel-slot">
+                  <button class="channel-piece" type="button" data-side="right" aria-label="拖动右侧引水槽到图中右侧黄圈，按回车可自动放置">
+                    <img src="/images/channel-right.webp" alt="右侧引水槽" width="777" height="239" draggable="false" />
+                    <span class="piece-label">右侧黄圈</span>
+                  </button>
+                </div>
+              </div>
+              <p class="sr-only" id="placement-status" aria-live="polite"></p>
+            </article>
+
+            <article class="story" data-story="1" aria-hidden="true">
+              <p class="story-index">图 02</p>
+              <h2>1873年</h2>
+              <p class="story-body">1873年，德国人奥尔莫拍摄的海晏堂正面。</p>
+            </article>
+
+            <article class="story" data-story="2" aria-hidden="true">
+              <p class="story-index">图 03</p>
+              <h2>引水槽</h2>
+              <p class="story-body">今天北大校园内的引水槽。</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

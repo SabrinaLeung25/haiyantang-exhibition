@@ -1,0 +1,264 @@
+.haiyantang-page .image-stage {
+  aspect-ratio: 1024 / 598;
+}
+
+.haiyantang-page .story h1,
+.haiyantang-page .story h2 {
+  margin-bottom: 24px;
+}
+
+.haiyantang-page .story h1 {
+  font-size: clamp(28px, 2.7vw, 42px);
+  letter-spacing: 0.05em;
+}
+
+.haiyantang-page .story-body {
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.95;
+}
+
+.haiyantang-stage .hotspot {
+  z-index: 6;
+}
+
+.drop-zone {
+  position: absolute;
+  z-index: 2;
+  width: 8.5%;
+  height: 4.5%;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgb(185 151 56 / 78%);
+  border-radius: 50%;
+  background: rgb(221 193 91 / 8%);
+  box-shadow: 0 0 0 4px rgb(221 193 91 / 10%);
+  pointer-events: none;
+  transition: opacity 250ms ease, visibility 250ms;
+  animation: target-breathe 2.4s ease-in-out infinite;
+}
+
+.drop-zone.is-filled {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.channel-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 23px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.channel-slot {
+  min-width: 0;
+  min-height: 112px;
+}
+
+.channel-piece {
+  display: flex;
+  width: 100%;
+  min-height: 112px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 10px 9px 8px;
+  border: 1px dashed #c8bda9;
+  border-radius: 2px;
+  background: rgb(238 233 223 / 58%);
+  color: #8a7b64;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.channel-piece:hover {
+  border-color: #9d8b6c;
+  background: rgb(238 233 223 / 90%);
+}
+
+.channel-piece img {
+  display: block;
+  width: 100%;
+  height: 68px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.piece-label {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.channel-piece.is-dragging {
+  position: fixed;
+  z-index: 100;
+  min-height: 0;
+  padding: 6px;
+  border: 0;
+  background: rgb(248 245 237 / 88%);
+  box-shadow: 0 10px 30px rgb(45 39 29 / 22%);
+  transform: translate(-50%, -50%);
+  cursor: grabbing;
+  filter: drop-shadow(0 3px 3px rgb(30 25 18 / 18%));
+}
+
+.channel-piece.is-dragging img {
+  height: auto;
+  max-height: 80px;
+}
+
+.channel-piece.is-dragging .piece-label,
+.channel-piece.is-placed .piece-label {
+  display: none;
+}
+
+.channel-piece.is-placed {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  width: 14%;
+  min-height: 0;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+  opacity: 1;
+  animation: channel-settle 350ms ease-out;
+}
+
+.channel-piece.is-placed img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+.channel-piece.is-placed:disabled {
+  opacity: 1;
+}
+
+.water-flow {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 900ms ease;
+}
+
+.water-flow.is-flowing {
+  opacity: 1;
+}
+
+.water-stream-base,
+.water-stream-main,
+.water-stream-highlight {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.water-stream-base {
+  stroke: #b4dce2;
+  stroke-width: 5;
+  opacity: 0.38;
+}
+
+.water-stream-main {
+  stroke: #397e9a;
+  stroke-width: 2.35;
+  opacity: 0.88;
+}
+
+.water-stream-highlight {
+  stroke: #d1edf0;
+  stroke-width: 0.85;
+  stroke-dasharray: 2 5;
+  opacity: 0.9;
+  animation: water-move 900ms linear infinite;
+  animation-play-state: paused;
+}
+
+.water-flow.is-flowing .water-stream-highlight {
+  animation-play-state: running;
+}
+
+.water-sources {
+  fill: #4c8da4;
+  opacity: 0.8;
+}
+
+.water-drops {
+  fill: #a8d7df;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.water-flow.is-flowing .water-drops {
+  opacity: 0.9;
+}
+
+@keyframes water-move {
+  to { stroke-dashoffset: -14; }
+}
+
+@keyframes target-breathe {
+  0%, 100% { box-shadow: 0 0 0 3px rgb(221 193 91 / 8%); }
+  50% { box-shadow: 0 0 0 7px rgb(221 193 91 / 16%); }
+}
+
+@keyframes channel-settle {
+  from { opacity: 0.35; transform: translate(-50%, -50%) scale(1.12); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@media (max-width: 1050px) {
+  .channel-slot,
+  .channel-piece {
+    min-height: 100px;
+  }
+
+  .channel-piece img {
+    height: 58px;
+  }
+}
+
+@media (max-width: 780px) {
+  .haiyantang-page .story-body {
+    font-size: 16px;
+    line-height: 2;
+  }
+
+  .channel-picker {
+    gap: 14px;
+  }
+
+  .channel-slot,
+  .channel-piece {
+    min-height: 118px;
+  }
+
+  .channel-piece img {
+    height: 74px;
+  }
+}
+
+@media (max-width: 420px) {
+  .channel-picker {
+    gap: 10px;
+  }
+
+  .channel-piece {
+    padding-inline: 6px;
+  }
+}
